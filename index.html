@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080F" />
+  <title>Калькулятор стоимости пластиковых окон — Cyber Blueprint</title>
+  <meta name="description" content="Интерактивный калькулятор пластиковых окон: конструкция, размеры, профиль, стеклопакет, комплектация и цифровая смета в реальном времени." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="fx fx-grid" aria-hidden="true"></div>
+  <div class="fx fx-glow fx-glow-a" aria-hidden="true"></div>
+  <div class="fx fx-glow fx-glow-b" aria-hidden="true"></div>
+  <div class="fx fx-noise" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="hero reveal" style="--i:0">
+      <div class="hero-top">
+        <span class="chip"><span class="chip-dot"></span>Cyber-Blueprint · Окна 2.6</span>
+        <span class="hero-meta">Расчёт в реальном времени</span>
+      </div>
+      <h1>Калькулятор стоимости<br /><span class="grad-text">пластиковых окон</span></h1>
+      <p class="hero-sub">Соберите конфигурацию окна, настройте профиль, стеклопакет и комплектацию — цифровая смета пересчитается мгновенно.</p>
+    </header>
+
+    <section class="sync glass reveal" style="--i:1" aria-labelledby="syncTitle">
+      <div class="sync-head">
+        <div class="sync-title">
+          <span class="sync-pulse" aria-hidden="true"></span>
+          <h2 id="syncTitle">Синхронизация прайса <span class="muted">(Яндекс Диск)</span></h2>
+        </div>
+        <div class="status-pill" id="priceStatus" data-state="base">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Базовый прайс</span>
+        </div>
+      </div>
+      <div class="sync-row">
+        <div class="input-shell">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M9.5 14.5l5-5M8 16a3.5 3.5 0 0 1 0-5l2-2a3.5 3.5 0 0 1 5 0M16 8a3.5 3.5 0 0 1 0 5l-2 2a3.5 3.5 0 0 1-5 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input id="priceUrl" type="url" spellcheck="false" autocomplete="off"
+                 value="https://disk.yandex.ru/i/QwHC15elRGbGcw"
+                 aria-label="Публичная ссылка на файл прайса на Яндекс Диске" />
+        </div>
+        <button class="btn btn-sync" id="syncBtn" type="button">
+          <span class="shimmer" aria-hidden="true"></span>
+          <span class="spinner" aria-hidden="true"></span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Обновить прайс из таблицы</span>
+        </button>
+      </div>
+      <p class="sync-note" id="syncNote" role="status" aria-live="polite">Столбец A — ключ позиции, столбец B — значение. Базовый прайс уже применён.</p>
+    </section>
+
+    <main class="layout">
+      <div class="configurator" id="configurator">
+        <article class="step glass reveal" style="--i:2">
+          <div class="step-head">
+            <span class="step-num">01</span>
+            <h2>Конструкция</h2>
+            <span class="step-hint">4 типа</span>
+          </div>
+          <div class="type-grid" id="typeGrid" role="group" aria-label="Тип конструкции окна">
+            <button class="type-card is-active" type="button" data-key="type_1" aria-pressed="true">
+              <span class="type-art">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect class="t-frame" x="8" y="10" width="48" height="44" rx="3"/>
+                  <rect class="t-sash" x="13" y="15" width="38" height="34" rx="2"/>
+                  <line class="t-handle" x1="45" y1="30" x2="45" y2="38"/>
+                </svg>
+              </span>
+              <span class="type-name">Одностворчатое</span>
+              <span class="type-price" data-price-key="type_1" data-price-format="add">+0 ₽</span>
+            </button>
+            <button class="type-card" type="button" data-key="type_2" aria-pressed="false">
+              <span class="type-art">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect class="t-frame" x="8" y="10" width="48" height="44" rx="3"/>
+                  <rect class="t-sash" x="13" y="15" width="16.5" height="34" rx="2"/>
+                  <rect class="t-sash" x="34.5" y="15" width="16.5" height="34" rx="2"/>
+                  <line class="t-handle" x1="45.5" y1="30" x2="45.5" y2="38"/>
+                </svg>
+              </span>
+              <span class="type-name">Двухстворчатое</span>
+              <span class="type-price" data-price-key="type_2" data-price-format="add">+1 800 ₽</span>
+            </button>
+            <button class="type-card" type="button" data-key="type_3" aria-pressed="false">
+              <span class="type-art">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect class="t-frame" x="8" y="10" width="48" height="44" rx="3"/>
+                  <rect class="t-sash" x="13" y="15" width="11" height="34" rx="2"/>
+                  <rect class="t-sash" x="27" y="15" width="11" height="34" rx="2"/>
+                  <rect class="t-sash" x="41" y="15" width="11" height="34" rx="2"/>
+                  <line class="t-handle" x1="45.5" y1="30" x2="45.5" y2="38"/>
+                </svg>
+              </span>
+              <span class="type-name">Трёхстворчатое</span>
+              <span class="type-price" data-price-key="type_3" data-price-format="add">+3 400 ₽</span>
+            </button>
+            <button class="type-card" type="button" data-key="type_balcony" aria-pressed="false">
+              <span class="type-art">
+                <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect class="t-frame" x="8" y="8" width="48" height="48" rx="3"/>
+                  <rect class="t-sash" x="13" y="13" width="16" height="38" rx="2"/>
+                  <line class="t-handle" x1="25.5" y1="38" x2="25.5" y2="46"/>
+                  <rect class="t-sash" x="33" y="13" width="18" height="11" rx="2"/>
+                  <rect class="t-sash" x="33" y="28" width="18" height="23" rx="2"/>
+                </svg>
+              </span>
+              <span class="type-name">Балконный блок</span>
+              <span class="type-price" data-price-key="type_balcony" data-price-format="add">+4 500 ₽</span>
+            </button>
+          </div>
+        </article>
+
+        <article class="step glass reveal" style="--i:3">
+          <div class="step-head">
+            <span class="step-num">02</span>
+            <h2>Размеры окна</h2>
+            <span class="step-hint">500–3000 × 500–2500 мм</span>
+          </div>
+          <div class="dims">
+            <div class="dim">
+              <div class="dim-head">
+                <label for="widthRange">Ширина</label>
+                <div class="dim-field">
+                  <input type="number" id="widthNum" min="500" max="3000" step="10" value="1400" inputmode="numeric" aria-label="Ширина окна, мм" />
+                  <span>мм</span>
+                </div>
+              </div>
+              <input class="range" type="range" id="widthRange" min="500" max="3000" step="10" value="1400" aria-label="Ширина окна" />
+              <div class="dim-scale"><span>500</span><span>1 750</span><span>3 000 мм</span></div>
+            </div>
+            <div class="dim">
+              <div class="dim-head">
+                <label for="heightRange">Высота</label>
+                <div class="dim-field">
+                  <input type="number" id="heightNum" min="500" max="2500" step="10" value="1400" inputmode="numeric" aria-label="Высота окна, мм" />
+                  <span>мм</span>
+                </div>
+              </div>
+              <input class="range" type="range" id="heightRange" min="500" max="2500" step="10" value="1400" aria-label="Высота окна" />
+              <div class="dim-scale"><span>500</span><span>1 500</span><span>2 500 мм</span></div>
+            </div>
+          </div>
+          <div class="area-readout">
+            <span class="area-label">Расчётная площадь</span>
+            <strong class="area-value" id="areaValue">1,96 м²</strong>
+          </div>
+          <p class="rate-line">Базовая ставка <b data-price-key="base_m2" data-price-format="perM2">6 500 ₽/м²</b> · к площади применяются коэффициенты профиля и стеклопакета</p>
+        </article>
+        <article class="step glass reveal" style="--i:4">
+          <div class="step-head">
+            <span class="step-num">03</span>
+            <h2>Профиль и стеклопакет</h2>
+            <span class="step-hint">коэффициенты</span>
+          </div>
+          <div class="substep">
+            <div class="substep-title">Профиль</div>
+            <div class="seg" id="profileSeg" role="group" aria-label="Профиль">
+              <button class="seg-btn is-active" type="button" data-key="profile_3" aria-pressed="true">
+                <span class="seg-title">Стандарт</span>
+                <span class="seg-sub">3 камеры · <span data-price-key="profile_3" data-price-format="coef">×1</span></span>
+              </button>
+              <button class="seg-btn" type="button" data-key="profile_5" aria-pressed="false">
+                <span class="seg-title">Комфорт</span>
+                <span class="seg-sub">5 камер · <span data-price-key="profile_5" data-price-format="coef">×1,2</span></span>
+              </button>
+              <button class="seg-btn" type="button" data-key="profile_6" aria-pressed="false">
+                <span class="seg-title">Премиум</span>
+                <span class="seg-sub">6 камер · <span data-price-key="profile_6" data-price-format="coef">×1,45</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="substep">
+            <div class="substep-title">Стеклопакет</div>
+            <div class="seg" id="glassSeg" role="group" aria-label="Стеклопакет">
+              <button class="seg-btn is-active" type="button" data-key="glass_1" aria-pressed="true">
+                <span class="seg-title">Однокамерный</span>
+                <span class="seg-sub">базовый · <span data-price-key="glass_1" data-price-format="coef">×1</span></span>
+              </button>
+              <button class="seg-btn" type="button" data-key="glass_2" aria-pressed="false">
+                <span class="seg-title">Двухкамерный</span>
+                <span class="seg-sub">тише · <span data-price-key="glass_2" data-price-format="coef">×1,15</span></span>
+              </button>
+              <button class="seg-btn" type="button" data-key="glass_energy" aria-pressed="false">
+                <span class="seg-title">Энергосберегающий</span>
+                <span class="seg-sub">тепло · <span data-price-key="glass_energy" data-price-format="coef">×1,3</span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="step glass reveal" style="--i:5">
+          <div class="step-head">
+            <span class="step-num">04</span>
+            <h2>Тип открывания</h2>
+            <span class="step-hint">створки</span>
+          </div>
+          <div class="open-grid" id="openGrid" role="group" aria-label="Тип открывания створок">
+            <button class="open-card is-active" type="button" data-key="open_blind" aria-pressed="true">
+              <span class="open-icon">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <rect class="o-frame" x="7" y="6" width="26" height="28" rx="2"/>
+                  <circle class="o-mark" cx="20" cy="20" r="2.4"/>
+                </svg>
+              </span>
+              <span class="open-name">Глухое</span>
+              <span class="open-price" data-price-key="open_blind" data-price-format="add">+0 ₽</span>
+            </button>
+            <button class="open-card" type="button" data-key="open_turn" aria-pressed="false">
+              <span class="open-icon">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <rect class="o-frame" x="7" y="6" width="26" height="28" rx="2"/>
+                  <path class="o-mark" d="M25 20H15m0 0 4-4m-4 4 4 4"/>
+                </svg>
+              </span>
+              <span class="open-name">Поворотное</span>
+              <span class="open-price" data-price-key="open_turn" data-price-format="add">+2 500 ₽</span>
+            </button>
+            <button class="open-card" type="button" data-key="open_tilt" aria-pressed="false">
+              <span class="open-icon">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <rect class="o-frame" x="7" y="6" width="26" height="28" rx="2"/>
+                  <path class="o-mark" d="M20 14v12m0 0-4-4m4 4 4-4"/>
+                </svg>
+              </span>
+              <span class="open-name">Поворотно-откидное</span>
+              <span class="open-price" data-price-key="open_tilt" data-price-format="add">+3 800 ₽</span>
+            </button>
+          </div>
+        </article>
+        <article class="step glass reveal" style="--i:6">
+          <div class="step-head">
+            <span class="step-num">05</span>
+            <h2>Комплектующие и услуги</h2>
+            <span class="step-hint">опции</span>
+          </div>
+          <div class="extras" id="extras">
+            <label class="switch-row">
+              <input type="checkbox" data-extra="sill_m" />
+              <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+              <span class="switch-text">
+                <span class="switch-name">Подоконник ПВХ</span>
+                <span class="switch-hint"><span data-price-key="sill_m" data-price-format="perM">1 200 ₽ / пог. м</span> · по ширине окна</span>
+              </span>
+              <span class="switch-amount" data-amount="sill_m">0 ₽</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" data-extra="drip_m" />
+              <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+              <span class="switch-text">
+                <span class="switch-name">Отлив металлический</span>
+                <span class="switch-hint"><span data-price-key="drip_m" data-price-format="perM">600 ₽ / пог. м</span> · по ширине окна</span>
+              </span>
+              <span class="switch-amount" data-amount="drip_m">0 ₽</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" data-extra="slopes" />
+              <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+              <span class="switch-text">
+                <span class="switch-name">Откосы комплект</span>
+                <span class="switch-hint">готовый комплект на окно</span>
+              </span>
+              <span class="switch-amount" data-amount="slopes">0 ₽</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" data-extra="mosquito" />
+              <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+              <span class="switch-text">
+                <span class="switch-name">Москитная сетка</span>
+                <span class="switch-hint">на створку, с креплением</span>
+              </span>
+              <span class="switch-amount" data-amount="mosquito">0 ₽</span>
+            </label>
+            <label class="switch-row">
+              <input type="checkbox" data-extra="install" />
+              <span class="switch" aria-hidden="true"><span class="knob"></span></span>
+              <span class="switch-text">
+                <span class="switch-name">Монтаж под ключ</span>
+                <span class="switch-hint">демонтаж, установка, откосы</span>
+              </span>
+              <span class="switch-amount" data-amount="install">0 ₽</span>
+            </label>
+          </div>
+          <div class="delivery">
+            <label for="deliverySelect">Доставка</label>
+            <div class="select-shell">
+              <select id="deliverySelect">
+                <option value="pickup" data-price-key="pickup" data-price-format="option" data-label="Самовывоз">Самовывоз — 0 ₽</option>
+                <option value="delivery_city" data-price-key="delivery_city" data-price-format="option" data-label="По городу">По городу — +1 000 ₽</option>
+                <option value="delivery_region" data-price-key="delivery_region" data-price-format="option" data-label="По области">По области — +2 500 ₽</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M5 8l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="summary">
+        <div class="summary-card glass reveal" style="--i:3">
+          <div class="summary-head">
+            <h2>Цифровая смета</h2>
+            <span class="live"><span class="live-dot" aria-hidden="true"></span>Live</span>
+          </div>
+
+          <div class="preview" id="preview">
+            <span class="corner tl" aria-hidden="true"></span>
+            <span class="corner tr" aria-hidden="true"></span>
+            <span class="corner bl" aria-hidden="true"></span>
+            <span class="corner br" aria-hidden="true"></span>
+            <svg id="previewSvg" viewBox="0 0 420 300" role="img" aria-label="Схема выбранной оконной конструкции"></svg>
+            <span class="preview-scan" aria-hidden="true"></span>
+          </div>
+          <div class="preview-meta" id="previewMeta">1400 × 1400 мм · 1,96 м²</div>
+
+          <div class="total-box" id="totalBox">
+            <div class="total-top">
+              <span>Итого</span>
+              <span class="total-note" id="totalNote">≈ 6 500 ₽ за м²</span>
+            </div>
+            <div class="total-value" id="totalValue" aria-live="polite">0 ₽</div>
+            <div class="total-caption">Цена с монтажом рассчитывается по вашей конфигурации</div>
+          </div>
+
+          <div class="breakdown" id="breakdown"></div>
+
+          <div class="formula-box">
+            <div class="formula-title">Формула расчёта</div>
+            <div class="formula" id="formula"></div>
+          </div>
+
+          <button class="btn btn-cta" id="ctaBtn" type="button">
+            <span class="shimmer" aria-hidden="true"></span>
+            <span>Оформить заявку по расчёту</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="summary-foot">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer reveal" style="--i:8">
+      <span class="footer-line"></span>
+      <span>Cyber-Blueprint · пластиковые окна · расчёт носит демонстрационный характер</span>
+      <span class="footer-line"></span>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card glass" role="dialog" aria-modal="true" aria-label="Оформление заявки по расчёту">
+      <button class="modal-close" type="button" data-close aria-label="Закрыть окно заявки">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="modal-view modal-form" id="modalFormView">
+        <span class="modal-kicker">Заявка по расчёту</span>
+        <h2 class="modal-title" id="modalTitle">Оставьте контакты</h2>
+        <p class="modal-sub">Мы сохраним вашу конфигурацию, проверим цены и свяжемся в течение 15 минут.</p>
+
+        <div class="modal-summary" id="modalSummary" aria-label="Параметры заявки"></div>
+
+        <form id="leadForm" novalidate>
+          <div class="field" id="nameField">
+            <label for="leadName">Имя</label>
+            <input id="leadName" name="name" type="text" placeholder="Александр" autocomplete="name" maxlength="60" />
+            <span class="field-error" id="nameError"></span>
+          </div>
+          <div class="field" id="phoneField">
+            <label for="leadPhone">Телефон</label>
+            <input id="leadPhone" name="phone" type="tel" placeholder="+7 (999) 123-45-67" autocomplete="tel" inputmode="tel" maxlength="18" />
+            <span class="field-error" id="phoneError"></span>
+          </div>
+          <button class="btn btn-cta btn-submit" id="submitBtn" type="submit">
+            <span class="shimmer" aria-hidden="true"></span>
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Отправить заявку</span>
+          </button>
+          <p class="summary-foot">Демонстрационная форма: данные не отправляются на сервер.</p>
+        </form>
+      </div>
+
+      <div class="modal-view modal-success" id="modalSuccessView">
+        <div class="success-orbit" aria-hidden="true">
+          <svg class="success-check" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="26" stroke="rgba(0,240,255,.85)" stroke-width="2"/>
+            <path d="M20 33.5l8.5 8.5L45 24" stroke="#00F0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="modal-kicker">Готово</span>
+        <h2 class="modal-title">Заявка отправлена!</h2>
+        <p class="modal-sub">Смета на <strong id="successTotal">0 ₽</strong> закреплена за вами. Менеджер свяжется с указанным номером и подтвердит детали заказа.</p>
+        <button class="btn btn-cta" type="button" data-close>Вернуться к калькулятору</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SheetJS: основное зеркало (cdnjs) и синхронный резерв (unpkg).
+       Fallback выполняется до загрузки script.js, поэтому window.XLSX
+       гарантированно доступен к моменту инициализации калькулятора. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script>
+    if (typeof window.XLSX === 'undefined') {
+      document.write('<script src="https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js"><\/script>');
+    }
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
